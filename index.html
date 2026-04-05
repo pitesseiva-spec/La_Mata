@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Costa Blanca — 7 jours depuis La Mata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f5efe6;
+    --sea: #2a7fa5;
+    --sea-dark: #1a5a78;
+    --sea-light: #6ab4d0;
+    --sun: #e8a030;
+    --sun-light: #ffd080;
+    --white: #fff;
+    --text: #1a2030;
+    --text-light: #5a6880;
+    --border: #dde4ee;
+    --day1: #2a7fa5;
+    --day2: #4e9e6a;
+    --day3: #a05080;
+    --day4: #c05030;
+    --day5: #706020;
+    --day6: #507060;
+    --day7: #304080;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 2rem;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(160deg, var(--sea-dark) 0%, var(--sea) 50%, var(--sea-light) 100%);
+    color: white;
+    padding: 2.5rem 1.25rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: 0; right: 0;
+    height: 60px;
+    background: var(--sand);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .hero-wave {
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    opacity: 0.08;
+    font-size: 180px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 0.6rem 0.5rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.5rem;
+    padding: 1.25rem 1.25rem 0;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-light);
+  }
+  .tab-btn.active {
+    border-color: var(--sea);
+    background: var(--sea);
+    color: white;
+  }
+
+  /* MAP SECTION */
+  #map-section {
+    padding: 1.25rem;
+  }
+  .map-container {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    height: 380px;
+    background: #e8f4f8;
+  }
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--text-light);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* DAYS SECTION */
+  #days-section {
+    padding: 0 1.25rem;
+  }
+
+  .day-card {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    transition: box-shadow 0.2s;
+  }
+  .day-card.open { box-shadow: 0 4px 24px rgba(0,0,0,0.13); }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.1rem;
+    cursor: pointer;
+    gap: 0.85rem;
+    user-select: none;
+  }
+  .day-badge {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .day-info { flex: 1; }
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .day-subtitle {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 0.15rem;
+  }
+  .day-chevron {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .day-card.open .day-chevron { transform: rotate(180deg); }
+
+  .day-body {
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+  .day-card.open .day-body { display: block; }
+
+  /* TIMELINE */
+  .timeline {
+    padding: 1rem 1.1rem;
+  }
+  .tl-item {
+    display: flex;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .tl-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 27px; top: 30px;
+    width: 2px;
+    bottom: -1rem;
+    background: var(--border);
+  }
+  .tl-time {
+    flex-shrink: 0;
+    width: 54px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-light);
+    padding-top: 0.35rem;
+    text-align: right;
+  }
+  .tl-dot {
+    flex-shrink: 0;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid;
+    background: white;
+    margin-top: 0.3rem;
+    position: relative;
+    z-index: 1;
+  }
+  .tl-text {
+    flex: 1;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    padding-top: 0.1rem;
+  }
+  .tl-text strong { display: block; font-weight: 500; }
+
+  /* INFO BOX */
+  .info-box {
+    margin: 0 1.1rem 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    border-left: 3px solid;
+  }
+  .info-box .info-label {
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+  }
+
+  /* PRACTICAL SECTION */
+  #info-section {
+    padding: 0 1.25rem;
+  }
+  .info-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .info-card p, .info-card li {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .info-card ul { padding-left: 1.1rem; }
+  .info-card li { margin-bottom: 0.25rem; }
+
+  /* DESTINATIONS TABLE */
+  #destinations-section {
+    padding: 0 1.25rem;
+  }
+  .dest-list {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .dest-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+  .dest-item:last-child { border-bottom: none; }
+  .dest-day {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .dest-name { font-weight: 500; flex: 1; }
+  .dest-dist {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    white-space: nowrap;
+  }
+  .dest-highlight {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 1.25rem 0 0.75rem;
+    color: var(--text);
+  }
+
+  /* Day colors */
+  .d1 { background: var(--day1); border-color: var(--day1); color: var(--day1); }
+  .d2 { background: var(--day2); border-color: var(--day2); color: var(--day2); }
+  .d3 { background: var(--day3); border-color: var(--day3); color: var(--day3); }
+  .d4 { background: var(--day4); border-color: var(--day4); color: var(--day4); }
+  .d5 { background: var(--day5); border-color: var(--day5); color: var(--day5); }
+  .d6 { background: var(--day6); border-color: var(--day6); color: var(--day6); }
+  .d7 { background: var(--day7); border-color: var(--day7); color: var(--day7); }
+
+  .info-box.d1 { background: #eef5fa; border-color: var(--day1); }
+  .info-box.d2 { background: #eef7f1; border-color: var(--day2); }
+  .info-box.d3 { background: #f7eef5; border-color: var(--day3); }
+  .info-box.d4 { background: #faeef0; border-color: var(--day4); }
+  .info-box.d5 { background: #f5f2e8; border-color: var(--day5); }
+  .info-box.d6 { background: #eef3f1; border-color: var(--day6); }
+  .info-box.d7 { background: #eef0f7; border-color: var(--day7); }
+
+  .hidden { display: none !important; }
+  #map { height: 380px; border-radius: 16px; }
+  .leaflet-popup-content { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; line-height: 1.5; }
+  .leaflet-popup-content strong { display: block; margin-bottom: 2px; }
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-wave">🌊</div>
+  <div class="hero-tag">🏖️ Espagne · Alicante</div>
+  <h1>Costa Blanca</h1>
+  <p class="hero-sub">7 jours de découverte depuis La Mata<br>Côte, villages blancs &amp; cités romaines</p>
+  <div class="hero-stats">
+    <div class="stat-box">
+      <span class="stat-num">13</span>
+      <span class="stat-label">Destinations</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">7</span>
+      <span class="stat-label">Jours</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">~150</span>
+      <span class="stat-label">km de côte</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showSection('map')">🗺️ Carte</button>
+  <button class="tab-btn" onclick="showSection('days')">📅 Itinéraire</button>
+  <button class="tab-btn" onclick="showSection('destinations')">📍 Destinations</button>
+  <button class="tab-btn" onclick="showSection('info')">💡 Infos pratiques</button>
+</div>
+
+<!-- MAP SECTION -->
+<div id="map-section">
+  <p class="section-title">🗺️ Carte de l'itinéraire</p>
+  <div class="map-container" id="map"></div>
+  <div class="map-legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--day1)"></div> J1 · Côte & lagunes</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--day2)"></div> J2 · Elche & Novelda</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--day3)"></div> J3 · Orihuela & Murcie</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--day4)"></div> J4 · Alicante</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--day5)"></div> J5 · Cartagena</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--day6)"></div> J6 · Guadalest & Calpe</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--day7)"></div> J7 · Altea & Tabarca</div>
+  </div>
+</div>
+
+<!-- DAYS SECTION -->
+<div id="days-section" class="hidden">
+
+  <!-- JOUR 1 -->
+  <p class="section-title">📅 Programme jour par jour</p>
+  <div class="day-card" id="day1">
+    <div class="day-header" onclick="toggleDay('day1')">
+      <div class="day-badge" style="background:var(--day1)">1</div>
+      <div class="day-info">
+        <div class="day-title">🌊 Côte immédiate</div>
+        <div class="day-subtitle">Torrevieja · Guardamar · Santa Pola</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">9h00</div>
+          <div class="tl-dot d1"></div>
+          <div class="tl-text"><strong>Départ de La Mata</strong>5 min en voiture vers Torrevieja</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">9h15</div>
+          <div class="tl-dot d1"></div>
+          <div class="tl-text"><strong>Laguna Rosa & Laguna Blanca</strong>Promenade au bord des lagunes. Lumière du matin exceptionnelle. Couleur rose due aux algues Dunaliella salina.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10h30</div>
+          <div class="tl-dot d1"></div>
+          <div class="tl-text"><strong>Casco Antiguo de Torrevieja</strong>Marché local, café en terrasse, architecture art nouveau.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12h00</div>
+          <div class="tl-dot d1"></div>
+          <div class="tl-text"><strong>Guardamar del Segura</strong>15 min de route. Balade dans les dunes de sable et la forêt de pins.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13h30</div>
+          <div class="tl-dot d1"></div>
+          <div class="tl-text"><strong>🍽️ Déjeuner à Guardamar</strong>Restaurant La Laguna sur le front de mer, spécialités de poisson.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15h30</div>
+          <div class="tl-dot d1"></div>
+          <div class="tl-text"><strong>Salinas de Santa Pola</strong>20 min. Observer les flamants roses — entrée gratuite.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17h00</div>
+          <div class="tl-dot d1"></div>
+          <div class="tl-text"><strong>Château médiéval de Santa Pola</strong>Musée de la pêche et de la mer, vue sur le port.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">19h00</div>
+          <div class="tl-dot d1"></div>
+          <div class="tl-text"><strong>Retour à La Mata</strong>Apéritif en bord de mer.</div>
+        </div>
+      </div>
+      <div class="info-box d1">
+        <div class="info-label">🍽️ Où manger le soir</div>
+        Restaurante El Puerto (Santa Pola) : caldero del mar traditionnel. La Taberna del Puerto pour les tapas de poisson.
+      </div>
+    </div>
+  </div>
+
+  <!-- JOUR 2 -->
+  <div class="day-card" id="day2">
+    <div class="day-header" onclick="toggleDay('day2')">
+      <div class="day-badge" style="background:var(--day2)">2</div>
+      <div class="day-info">
+        <div class="day-title">🌴 Elche & Novelda</div>
+        <div class="day-subtitle">UNESCO & Art nouveau</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">9h30</div>
+          <div class="tl-dot d2"></div>
+          <div class="tl-text"><strong>Route vers Novelda</strong>30 min de route.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">9h45</div>
+          <div class="tl-dot d2"></div>
+          <div class="tl-text"><strong>Santuario de Novelda</strong>Église moderniste inspirée de la Sagrada Familia, construite entre 1918 et 1946. Absolument spectaculaire — entrée gratuite.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11h00</div>
+          <div class="tl-dot d2"></div>
+          <div class="tl-text"><strong>Château de la Mola</strong>Forteresse triangulaire du XIIe siècle, vue panoramique.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12h30</div>
+          <div class="tl-dot d2"></div>
+          <div class="tl-text"><strong>Route vers Elche</strong>20 min depuis Novelda.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13h00</div>
+          <div class="tl-dot d2"></div>
+          <div class="tl-text"><strong>🍽️ Déjeuner à Elche</strong>Restaurant La Finca (1⭐ Michelin) ou tapas au marché couvert.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15h00</div>
+          <div class="tl-dot d2"></div>
+          <div class="tl-text"><strong>Palmeral d'Elche (UNESCO)</strong>Plus de 200 000 palmiers, le plus grand d'Europe. Promenade ombragée.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">16h30</div>
+          <div class="tl-dot d2"></div>
+          <div class="tl-text"><strong>Basílica de Santa María</strong>Baroque valencien, intérieur somptueux.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">19h30</div>
+          <div class="tl-dot d2"></div>
+          <div class="tl-text"><strong>Retour à La Mata</strong>30 min de route.</div>
+        </div>
+      </div>
+      <div class="info-box d2">
+        <div class="info-label">💡 Bon à savoir</div>
+        Novelda est surnommée la « Sagrada Familia espagnole inconnue ». Un des joyaux les plus sous-estimés de la région. Entrée gratuite.
+      </div>
+    </div>
+  </div>
+
+  <!-- JOUR 3 -->
+  <div class="day-card" id="day3">
+    <div class="day-header" onclick="toggleDay('day3')">
+      <div class="day-badge" style="background:var(--day3)">3</div>
+      <div class="day-info">
+        <div class="day-title">⛪ Orihuela & Murcie</div>
+        <div class="day-subtitle">Médiéval & Baroque</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">9h30</div>
+          <div class="tl-dot d3"></div>
+          <div class="tl-text"><strong>Route vers Orihuela</strong>25 min. Ville médiévale classée.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">9h50</div>
+          <div class="tl-dot d3"></div>
+          <div class="tl-text"><strong>Catedral del Salvador</strong>Gothique-renaissance, clocher emblématique, peintures de Velázquez.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11h00</div>
+          <div class="tl-dot d3"></div>
+          <div class="tl-text"><strong>Cloître du Colegio Santo Domingo</strong>Deux niveaux de galeries, fontaine — le plus beau cloître de la région.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12h00</div>
+          <div class="tl-dot d3"></div>
+          <div class="tl-text"><strong>Barrio del Palmeral</strong>Ruelles pittoresques, maisons blanches, atmosphère très authentique.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13h00</div>
+          <div class="tl-dot d3"></div>
+          <div class="tl-text"><strong>Route vers Murcie</strong>45 min.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13h45</div>
+          <div class="tl-dot d3"></div>
+          <div class="tl-text"><strong>🍽️ Déjeuner à Murcie</strong>Marché de Verónicas ou restaurant typique à proximité.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15h30</div>
+          <div class="tl-dot d3"></div>
+          <div class="tl-text"><strong>Catedral de Santa María</strong>Façade baroque classée parmi les plus belles d'Espagne.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17h30</div>
+          <div class="tl-dot d3"></div>
+          <div class="tl-text"><strong>Casino de Murcia</strong>Cercle privé historique, intérieur arabo-andalou exceptionnel (visite libre).</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">19h30</div>
+          <div class="tl-dot d3"></div>
+          <div class="tl-text"><strong>Retour à La Mata</strong>45 min de route.</div>
+        </div>
+      </div>
+      <div class="info-box d3">
+        <div class="info-label">🍊 Gastronomie murcienne</div>
+        Spécialités : caldero murciano, zarangollo (courgettes et oignons), piperada et pasteles de carne. Vin de Jumilla conseillé.
+      </div>
+    </div>
+  </div>
+
+  <!-- JOUR 4 -->
+  <div class="day-card" id="day4">
+    <div class="day-header" onclick="toggleDay('day4')">
+      <div class="day-badge" style="background:var(--day4)">4</div>
+      <div class="day-info">
+        <div class="day-title">🏰 Alicante</div>
+        <div class="day-subtitle">Grande ville, grande vie</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">9h30</div>
+          <div class="tl-dot d4"></div>
+          <div class="tl-text"><strong>Route vers Alicante</strong>40 min.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10h15</div>
+          <div class="tl-dot d4"></div>
+          <div class="tl-text"><strong>Castillo de Santa Bárbara</strong>Téléférique depuis la plage Postiguet. Vue à 360° sur la ville et la mer.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12h00</div>
+          <div class="tl-dot d4"></div>
+          <div class="tl-text"><strong>Barrio Santa Cruz</strong>Le quartier le plus coloré — maisons blanches fleuries, ruelles escarpées.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13h30</div>
+          <div class="tl-dot d4"></div>
+          <div class="tl-text"><strong>🍽️ Déjeuner sur l'Explanada de España</strong>Terrasses ombragées, mosaïque de marbre, palmiers.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15h30</div>
+          <div class="tl-dot d4"></div>
+          <div class="tl-text"><strong>Marché Central</strong>Produits locaux, fruits, fromages, charcuterie.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">16h30</div>
+          <div class="tl-dot d4"></div>
+          <div class="tl-text"><strong>MARQ</strong>Musée Archéologique Provincial — collection romaine et ibère remarquable.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">18h00</div>
+          <div class="tl-dot d4"></div>
+          <div class="tl-text"><strong>Plage Postiguet</strong>La plage urbaine centrale, parfaite pour un bain en fin d'après-midi.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">20h30</div>
+          <div class="tl-dot d4"></div>
+          <div class="tl-text"><strong>🍽️ Dîner dans le quartier port</strong>Fruits de mer, riz, vue sur les yachts.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">22h30</div>
+          <div class="tl-dot d4"></div>
+          <div class="tl-text"><strong>Retour à La Mata</strong>40 min de route.</div>
+        </div>
+      </div>
+      <div class="info-box d4">
+        <div class="info-label">🌙 Vie nocturne</div>
+        Alicante est très animée le soir. Quartier El Barrio pour les bars et la musique live. Terrasses du port jusqu'après minuit. Espagnols à table après 21h30.
+      </div>
+    </div>
+  </div>
+
+  <!-- JOUR 5 -->
+  <div class="day-card" id="day5">
+    <div class="day-header" onclick="toggleDay('day5')">
+      <div class="day-badge" style="background:var(--day5)">5</div>
+      <div class="day-info">
+        <div class="day-title">🏛️ Cartagena</div>
+        <div class="day-subtitle">2000 ans d'histoire</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">9h00</div>
+          <div class="tl-dot d5"></div>
+          <div class="tl-text"><strong>Route vers Cartagena</strong>50 min.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10h00</div>
+          <div class="tl-dot d5"></div>
+          <div class="tl-text"><strong>Teatro Romano</strong>Théâtre du Ier siècle av. J.-C., parfaitement restauré en 2008. Musée sous le théâtre inclus. <em>6€, mar–sam 10h–20h</em></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11h30</div>
+          <div class="tl-dot d5"></div>
+          <div class="tl-text"><strong>Musée Naval — Sous-marin Isaac Peral</strong>Premier sous-marin électrique au monde (1888). <em>Gratuit, fermé le lundi</em></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13h00</div>
+          <div class="tl-dot d5"></div>
+          <div class="tl-text"><strong>🍽️ Déjeuner au port</strong>Restaurante El Barrio del Foro pour la cuisine locale.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15h00</div>
+          <div class="tl-dot d5"></div>
+          <div class="tl-text"><strong>Castillo de la Concepción</strong>Vue sur le port naturel. Ascenseur panoramique 2€.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">16h00</div>
+          <div class="tl-dot d5"></div>
+          <div class="tl-text"><strong>Barrio del Foro Romano</strong>Fouilles romaines à ciel ouvert.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17h00</div>
+          <div class="tl-dot d5"></div>
+          <div class="tl-text"><strong>Palacio Consistorial</strong>Hôtel de ville moderniste de 1907, architecture impressionnante.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">18h30</div>
+          <div class="tl-dot d5"></div>
+          <div class="tl-text"><strong>Retour à La Mata</strong>50 min de route.</div>
+        </div>
+      </div>
+      <div class="info-box d5">
+        <div class="info-label">🎟️ Infos pratiques</div>
+        Teatro Romano : 6€, ouvert mar–sam 10h–20h. Musée Naval : gratuit, fermé le lundi. Ascenseur panoramique : 2€. Prévoir au moins 4h pour la ville.
+      </div>
+    </div>
+  </div>
+
+  <!-- JOUR 6 -->
+  <div class="day-card" id="day6">
+    <div class="day-header" onclick="toggleDay('day6')">
+      <div class="day-badge" style="background:var(--day6)">6</div>
+      <div class="day-info">
+        <div class="day-title">⛰️ Guadalest & Calpe</div>
+        <div class="day-subtitle">Montagne & rocher iconique</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">8h30</div>
+          <div class="tl-dot d6"></div>
+          <div class="tl-text"><strong>Route vers Guadalest</strong>1h15 — trajet magique à travers les orangeraies et les montagnes.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">9h45</div>
+          <div class="tl-dot d6"></div>
+          <div class="tl-text"><strong>El Castillo de San José (Guadalest)</strong>Village-forteresse accroché à la crête d'une roche. Accès par tunnel taillé dans la pierre.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10h30</div>
+          <div class="tl-dot d6"></div>
+          <div class="tl-text"><strong>Mirador del Guadalest</strong>Réservoir turquoise encadré de montagnes. Une des plus belles vues d'Espagne.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11h30</div>
+          <div class="tl-dot d6"></div>
+          <div class="tl-text"><strong>Village de Guadalest</strong>Ruelles, boutiques d'artisanat, musées originaux (musée des échelles !).</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13h00</div>
+          <div class="tl-dot d6"></div>
+          <div class="tl-text"><strong>Descente vers Calpe</strong>40 min.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13h45</div>
+          <div class="tl-dot d6"></div>
+          <div class="tl-text"><strong>🍽️ Déjeuner à Calpe face à la mer</strong>Rice a la banda — spécialité locale.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15h30</div>
+          <div class="tl-dot d6"></div>
+          <div class="tl-text"><strong>Péñón de Ifach</strong>Randonnée (45 min aller, niveau moyen). Vue absolument époustouflante à 360°. Parc naturel protégé — accès limité à 300 personnes/jour.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17h30</div>
+          <div class="tl-dot d6"></div>
+          <div class="tl-text"><strong>Plage de Las Salinas</strong>Eaux cristallines au pied du rocher.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">19h30</div>
+          <div class="tl-dot d6"></div>
+          <div class="tl-text"><strong>Retour à La Mata</strong>1h10 de route.</div>
+        </div>
+      </div>
+      <div class="info-box d6">
+        <div class="info-label">⛰️ Péñón de Ifach</div>
+        Parc naturel protégé — accès limité à 300 personnes/jour. Bonnes chaussures obligatoires. Tunnel naturel à mi-chemin. L'ascension vaut vraiment le détour.
+      </div>
+    </div>
+  </div>
+
+  <!-- JOUR 7 -->
+  <div class="day-card" id="day7">
+    <div class="day-header" onclick="toggleDay('day7')">
+      <div class="day-badge" style="background:var(--day7)">7</div>
+      <div class="day-info">
+        <div class="day-title">🏘️ Altea & Tabarca</div>
+        <div class="day-subtitle">Village blanc & île paradisiaque</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">9h00</div>
+          <div class="tl-dot d7"></div>
+          <div class="tl-text"><strong>Route vers Altea</strong>55 min.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10h00</div>
+          <div class="tl-dot d7"></div>
+          <div class="tl-text"><strong>Vieux village d'Altea</strong>Ruelles blanches fleuries, église au dôme bleu cobalt. Atmosphère artistique et bohème.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11h00</div>
+          <div class="tl-dot d7"></div>
+          <div class="tl-text"><strong>Galeries d'art locales</strong>Céramiques, peintures, bijoux artisanaux.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12h00</div>
+          <div class="tl-dot d7"></div>
+          <div class="tl-text"><strong>Mirador d'Altea</strong>Vue sur la côte, Benidorm en fond, mer turquoise.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13h00</div>
+          <div class="tl-dot d7"></div>
+          <div class="tl-text"><strong>🍽️ Déjeuner sur le front de mer</strong>Poissons grillés, gambas, vins locaux.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">15h00</div>
+          <div class="tl-dot d7"></div>
+          <div class="tl-text"><strong>Route retour vers Santa Pola</strong>1h.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">16h00</div>
+          <div class="tl-dot d7"></div>
+          <div class="tl-text"><strong>⛵ Ferry pour l'île de Tabarca</strong>30 min de traversée depuis Santa Pola. ~14€ aller-retour. Dernière traversée retour vers 19h.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">16h30</div>
+          <div class="tl-dot d7"></div>
+          <div class="tl-text"><strong>Île de Tabarca</strong>Seule île habitée de Communauté Valencienne. Village fortifié du XVIIIe siècle, eaux cristallines, réserve marine. Snorkeling exceptionnel.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">18h30</div>
+          <div class="tl-dot d7"></div>
+          <div class="tl-text"><strong>Retour en ferry à Santa Pola</strong>Coucher de soleil sur l'eau.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">20h00</div>
+          <div class="tl-dot d7"></div>
+          <div class="tl-text"><strong>Retour à La Mata</strong>Dîner final en terrasse. 🌅</div>
+        </div>
+      </div>
+      <div class="info-box d7">
+        <div class="info-label">⛵ Île de Tabarca</div>
+        Ferrys depuis Santa Pola toutes les heures en été. Aller-retour : ~14€/personne. Réserve marine : snorkeling exceptionnel, eaux très claires. Peu de restaurants — réserver à l'avance.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DESTINATIONS SECTION -->
+<div id="destinations-section" class="hidden">
+  <p class="section-title">📍 Les 13 destinations</p>
+  <div class="dest-list">
+    <div class="dest-item">
+      <div class="dest-day d1">1</div>
+      <div>
+        <div class="dest-name">Torrevieja</div>
+        <span class="dest-highlight">Laguna Rosa, marché du jeudi</span>
+      </div>
+      <div class="dest-dist">5 min</div>
+    </div>
+    <div class="dest-item">
+      <div class="dest-day d1">1</div>
+      <div>
+        <div class="dest-name">Guardamar del Segura</div>
+        <span class="dest-highlight">Dunes, pins, ruines arabes</span>
+      </div>
+      <div class="dest-dist">15 min</div>
+    </div>
+    <div class="dest-item">
+      <div class="dest-day d1">1</div>
+      <div>
+        <div class="dest-name">Santa Pola</div>
+        <span class="dest-highlight">Flamants roses, château médiéval</span>
+      </div>
+      <div class="dest-dist">20 min</div>
+    </div>
+    <div class="dest-item">
+      <div class="dest-day d2">2</div>
+      <div>
+        <div class="dest-name">Novelda</div>
+        <span class="dest-highlight">Santuario moderniste, château de la Mola</span>
+      </div>
+      <div class="dest-dist">30 min</div>
+    </div>
+    <div class="dest-item">
+      <div class="dest-day d2">2</div>
+      <div>
+        <div class="dest-name">Elche (Elx)</div>
+        <span class="dest-highlight">Palmeral UNESCO, basilique baroque</span>
+      </div>
+      <div class="dest-dist">30 min</div>
+    </div>
+    <div class="dest-item">
+      <div class="dest-day d3">3</div>
+      <div>
+        <div class="dest-name">Orihuela</div>
+        <span class="dest-highlight">Cathédrale gothique, cloître</span>
+      </div>
+      <div class="dest-dist">25 min</div>
+    </div>
+    <div class="dest-item">
+      <div class="dest-day d3">3</div>
+      <div>
+        <div class="dest-name">Murcie</div>
+        <span class="dest-highlight">Cathédrale baroque, marché Verónicas</span>
+      </div>
+      <div class="dest-dist">45 min</div>
+    </div>
+    <div class="dest-item">
+      <div class="dest-day d4">4</div>
+      <div>
+        <div class="dest-name">Alicante</div>
+        <span class="dest-highlight">Castillo Santa Bárbara, Barrio Santa Cruz</span>
+      </div>
+      <div class="dest-dist">40 min</div>
+    </div>
+    <div class="dest-item">
+      <div class="dest-day d5">5</div>
+      <div>
+        <div class="dest-name">Cartagena</div>
+        <span class="dest-highlight">Théâtre romain, sous-marin Peral</span>
+      </div>
+      <div class="dest-dist">50 min</div>
+    </div>
+    <div class="dest-item">
+      <div class="dest-day d6">6</div>
+      <div>
+        <div class="dest-name">Guadalest</div>
+        <span class="dest-highlight">Village-forteresse, réservoir turquoise</span>
+      </div>
+      <div class="dest-dist">1h15</div>
+    </div>
+    <div class="dest-item">
+      <div class="dest-day d6">6</div>
+      <div>
+        <div class="dest-name">Calpe (Calp)</div>
+        <span class="dest-highlight">Péñón de Ifach, plages cristallines</span>
+      </div>
+      <div class="dest-dist">1h00</div>
+    </div>
+    <div class="dest-item">
+      <div class="dest-day d7">7</div>
+      <div>
+        <div class="dest-name">Altea</div>
+        <span class="dest-highlight">Village blanc, église au dôme bleu</span>
+      </div>
+      <div class="dest-dist">55 min</div>
+    </div>
+    <div class="dest-item">
+      <div class="dest-day d7">7</div>
+      <div>
+        <div class="dest-name">Île de Tabarca</div>
+        <span class="dest-highlight">Île fortifiée, réserve marine</span>
+      </div>
+      <div class="dest-dist">1h + ferry</div>
+    </div>
+  </div>
+</div>
+
+<!-- INFO SECTION -->
+<div id="info-section" class="hidden">
+  <p class="section-title">💡 Infos pratiques</p>
+
+  <div class="info-card">
+    <h3>🚗 Transports</h3>
+    <p>Voiture indispensable sauf pour Torrevieja (à pied depuis La Mata). Prévoir le stationnement : zones bleues payantes dans les centres-villes, gratuit en périphérie.</p>
+  </div>
+
+  <div class="info-card">
+    <h3>🌡️ Météo & timing</h3>
+    <p>Printemps (mars–mai) et automne (sept–nov) : idéal, 20–25°C. Été : très chaud (36°C+), visites le matin avant 12h conseillées. Toujours avoir de l'eau et de la crème solaire.</p>
+  </div>
+
+  <div class="info-card">
+    <h3>💶 Budget indicatif sur 7 jours</h3>
+    <ul>
+      <li>Entrées payantes : 30–50€/personne</li>
+      <li>Repas : 12–25€/pers. par repas</li>
+      <li>Carburant : 50–70€ pour la semaine</li>
+      <li>Ferry Tabarca : 14€ aller-retour</li>
+      <li><strong>Total estimé : 300–500€/personne</strong></li>
+    </ul>
+  </div>
+
+  <div class="info-card">
+    <h3>📱 Applications utiles</h3>
+    <ul>
+      <li>Google Maps (hors ligne recommandé)</li>
+      <li>Duolingo — quelques mots d'espagnol</li>
+      <li>El Tenedor — réservations restaurants</li>
+      <li>Renfe — éventuels trajets en train</li>
+    </ul>
+  </div>
+
+  <div class="info-card">
+    <h3>⭐ Bonus : Valence</h3>
+    <p>Si tu veux un jour optionnel supplémentaire : Valence est à 2h. Cité des Arts et des Sciences, parc de la Turia, quartier El Carmen, marché central. Compter une journée entière.</p>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // Init map
+  const map = L.map('map').setView([38.15, -0.65], 8);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '© OpenStreetMap contributors © CARTO',
+    subdomains: 'abcd',
+    maxZoom: 19
+  }).addTo(map);
+
+  const days = [
+    { color: '#2a7fa5', label: 'J1' },
+    { color: '#4e9e6a', label: 'J2' },
+    { color: '#a05080', label: 'J3' },
+    { color: '#c05030', label: 'J4' },
+    { color: '#706020', label: 'J5' },
+    { color: '#507060', label: 'J6' },
+    { color: '#304080', label: 'J7' },
+  ];
+
+  function makeIcon(day) {
+    const d = days[day - 1];
+    return L.divIcon({
+      className: '',
+      html: `<div style="background:${d.color};color:white;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;font-family:sans-serif;border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.3)">${day}</div>`,
+      iconSize: [28, 28],
+      iconAnchor: [14, 14],
+      popupAnchor: [0, -16]
+    });
+  }
+
+  const places = [
+    { day:1, lat:38.011, lng:-0.653, name:'La Mata', info:'Point de départ' },
+    { day:1, lat:37.985, lng:-0.680, name:'Torrevieja', info:'Laguna Rosa & Laguna Blanca, casco antiguo' },
+    { day:1, lat:38.083, lng:-0.650, name:'Guardamar del Segura', info:'Dunes de sable, forêt de pins' },
+    { day:1, lat:38.197, lng:-0.561, name:'Santa Pola', info:'Flamants roses, château médiéval' },
+    { day:2, lat:38.384, lng:-0.767, name:'Novelda', info:'Santuario moderniste, château de la Mola' },
+    { day:2, lat:38.269, lng:-0.711, name:'Elche (Elx)', info:'Palmeral UNESCO, basilique baroque' },
+    { day:3, lat:38.084, lng:-0.945, name:'Orihuela', info:'Cathédrale gothique, cloître Santo Domingo' },
+    { day:3, lat:37.989, lng:-1.132, name:'Murcie', info:'Cathédrale baroque, marché Verónicas' },
+    { day:4, lat:38.346, lng:-0.491, name:'Alicante', info:'Castillo Santa Bárbara, Explanada de España' },
+    { day:5, lat:37.625, lng:-0.997, name:'Cartagena', info:'Théâtre romain, sous-marin Isaac Peral' },
+    { day:6, lat:38.677, lng:-0.198, name:'Guadalest', info:'Village-forteresse, réservoir turquoise' },
+    { day:6, lat:38.644, lng: 0.046, name:'Calpe (Calp)', info:'Péñón de Ifach, plages cristallines' },
+    { day:7, lat:38.603, lng:-0.045, name:'Altea', info:'Village blanc, église au dôme bleu cobalt' },
+    { day:7, lat:38.165, lng:-0.474, name:'Île de Tabarca', info:'Île fortifiée, réserve marine, snorkeling' },
+  ];
+
+  places.forEach(p => {
+    L.marker([p.lat, p.lng], { icon: makeIcon(p.day) })
+      .addTo(map)
+      .bindPopup(`<strong>${p.name}</strong>${p.info}`);
+  });
+
+  // Draw route lines per day — always start and end at La Mata
+  const laMata = [38.011, -0.653];
+  const routes = {};
+  places.forEach(p => {
+    if (p.name === 'La Mata') return; // handled separately
+    if (!routes[p.day]) routes[p.day] = [];
+    routes[p.day].push([p.lat, p.lng]);
+  });
+  Object.entries(routes).forEach(([day, coords]) => {
+    const fullRoute = [laMata, ...coords, laMata];
+    L.polyline(fullRoute, {
+      color: days[day-1].color,
+      weight: 2.5,
+      opacity: 0.6,
+      dashArray: '6, 4'
+    }).addTo(map);
+  });
+
+  function showSection(name) {
+    document.getElementById('map-section').classList.add('hidden');
+    document.getElementById('days-section').classList.add('hidden');
+    document.getElementById('destinations-section').classList.add('hidden');
+    document.getElementById('info-section').classList.add('hidden');
+
+    document.getElementById(name + '-section').classList.remove('hidden');
+
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+  }
+
+  function toggleDay(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
